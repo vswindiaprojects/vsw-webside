@@ -35,7 +35,11 @@ export const requestResetOtp = async (req, res) => {
   let user
   try { user = await findActiveUserByEmail(req.body.email) }
   catch (error) { console.error('[password-otp] Could not look up reset request:', { code: error.code || 'UNEXPECTED_ERROR' }) }
-  if (user) setImmediate(() => { void issueOtp(user).catch((error) => console.error('[password-otp] Could not send reset code:', { code: error.code || 'MAIL_OR_DATABASE_ERROR' })) })
+  if (user) {
+    // Await the send so serverless runtimes do not freeze before the email leaves.
+    try { await issueOtp(user) }
+    catch (error) { console.error('[password-otp] Could not send reset code:', { code: error.code || 'MAIL_OR_DATABASE_ERROR' }) }
+  }
   return res.json({ success: true, message: genericRequestMessage })
 }
 
