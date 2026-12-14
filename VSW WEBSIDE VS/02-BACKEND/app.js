@@ -13,6 +13,7 @@ import users from './routes/users-mysql.js'
 import admin from './routes/admin-mysql.js'
 import content from './routes/content-mysql.js'
 import counterSettings from './routes/counter-settings.js'
+import reviews from './routes/reviews-mysql.js'
 import { query } from './config/db.js'
 import { errorHandler, notFound } from './middleware/errors-mysql.js'
 
@@ -31,13 +32,16 @@ app.use(cors(corsOptions))
 app.use(morgan(':remote-addr :method :status :response-time ms'))
 app.use(express.json({ limit: '100kb' }))
 app.use(express.urlencoded({ extended: true, limit: '100kb' }))
-app.get('/api/health', async (req, res, next) => {
+app.get('/api/health', async (req, res) => {
+  const payload = { success: true, service: 'vsw-api', uptime: Math.round(process.uptime()), database: 'unknown', message: 'VSW API is running.' }
   try {
     await query('SELECT 1 AS connected')
-    res.json({ success: true, database: 'mysql', message: 'VSW API is running.' })
+    payload.database = 'connected'
   } catch (error) {
-    next(error)
+    payload.database = 'unreachable'
+    if (process.env.NODE_ENV !== 'production') payload.databaseError = error.code || error.message
   }
+  res.status(200).json(payload)
 })
 app.use('/api/projects', projects)
 app.use('/api/services', services)
@@ -49,6 +53,7 @@ app.use('/api/users', users)
 app.use('/api/admin', admin)
 app.use('/api/content', content)
 app.use('/api/counter-settings', counterSettings)
+app.use('/api/reviews', reviews)
 app.use('/uploads', express.static(path.resolve(process.env.UPLOADS_DIR || path.join(process.cwd(), 'uploads'))))
 app.use(notFound)
 app.use(errorHandler)

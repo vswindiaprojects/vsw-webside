@@ -10,7 +10,7 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME || 'vsw_solutions',
   ...(useSsl ? { ssl: useSsl } : {}),
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: Number(process.env.DB_POOL_SIZE) || 10,
   queueLimit: 0,
   timezone: 'Z',
 })
