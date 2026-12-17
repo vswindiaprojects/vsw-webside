@@ -26,10 +26,6 @@
   animation: call-fab-in .5s ease both;
 }
 
-.call-fab--secondary {
-  animation-delay: .12s;
-}
-
 .call-fab:hover,
 .call-fab:focus-visible {
   background: #d4b57c;
