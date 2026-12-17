@@ -49,7 +49,7 @@ const mergePortfolioProjects = (records) => {
 
 function Button({ children, href, variant = 'primary', onClick, type = 'button' }) {
   const Component = href ? 'a' : 'button'
-  const targetHref = href?.startsWith('https://wa.me/') ? 'https://wa.me/919136514351' : href
+  const targetHref = href?.startsWith('https://wa.me/') ? 'https://wa.me/918976750100' : href
   return <Component type={type} href={targetHref} onClick={onClick} className={`button button-${variant}`}>{children}<ArrowUpRight size={16} strokeWidth={1.7} /></Component>
 }
 
@@ -149,7 +149,7 @@ function ThemeCallToAction({ content = {} }) {
 }
 
 function Footer({ company = {}, content = {}, theme = {} }) {
-  const phone1=company.phone1||'+91 98672 67499', phone2=company.phone2||'+91 91365 14351', email=company.email||'vswindiaprojects@gmail.com', website=company.website||'https://vswsolutions.com'
+  const phone1=company.phone1||'+91 89767 50100', phone2=company.phone2||'+91 91365 14351', email=company.email||'vswindiaprojects@gmail.com', website=company.website||'https://vswsolutions.com'
   const branding = theme.branding || {}
   const footer = theme.footer || {}
   const footerLinks = theme.menus?.footer?.filter((item) => item.visible) || navItems.slice(0,4).map(([label,id]) => ({ label, url: `#${id}` }))
@@ -391,5 +391,5 @@ export default function App() {
   const homeDraft = !isThemePreview && theme.pages?.home?.status === 'draft'
   const logoBoardAfter = sections.some((section) => section.id === 'strengths') ? 'strengths' : 'hero'
   const counterAfter = sections.some((section) => section.id === 'projects') ? 'projects' : (sections[0]?.id || null)
-  return <div ref={appRef} className={isThemePreview ? 'theme-preview-mode' : undefined} style={themeStyle}><Navbar theme={theme}/><main>{homeDraft ? <div className="theme-unpublished-page">This page is not published.</div> : sections.map((section) => <Fragment key={section.id}><div id={theme.pages?.[section.id]?.slug !== section.id ? theme.pages?.[section.id]?.slug : undefined} data-theme-section={section.id} className="theme-page-section">{sectionComponents[section.id]}</div>{section.id === logoBoardAfter && (clientLogosLoading ? <ClientLogosSkeleton/> : clientLogos ? <><ClientLogoMarquee config={clientLogos}/><AllClients config={clientLogos}/></> : null)}{section.id === counterAfter && (counterLoading ? <CounterSkeleton/> : projectCounter ? <ProjectCounter config={projectCounter}/> : null)}</Fragment>)}<ReviewsSection/></main><Footer company={company} content={{...(websiteContent.footer?.main||{}),...(theme.footer||{})}} theme={theme}/><CallButton phone={company.phone2 || '+91 91365 14351'}/><ReviewButton/></div>
+  return <div ref={appRef} className={isThemePreview ? 'theme-preview-mode' : undefined} style={themeStyle}><Navbar theme={theme}/><main>{homeDraft ? <div className="theme-unpublished-page">This page is not published.</div> : sections.map((section) => <Fragment key={section.id}><div id={theme.pages?.[section.id]?.slug !== section.id ? theme.pages?.[section.id]?.slug : undefined} data-theme-section={section.id} className="theme-page-section">{sectionComponents[section.id]}</div>{section.id === logoBoardAfter && (clientLogosLoading ? <ClientLogosSkeleton/> : clientLogos ? <><ClientLogoMarquee config={clientLogos}/><AllClients config={clientLogos}/></> : null)}{section.id === counterAfter && (counterLoading ? <CounterSkeleton/> : projectCounter ? <ProjectCounter config={projectCounter}/> : null)}</Fragment>)}<ReviewsSection/></main><Footer company={company} content={{...(websiteContent.footer?.main||{}),...(theme.footer||{})}} theme={theme}/><CallButton phone={company.phone1 || '+91 89767 50100'} secondPhone={company.phone2 || '+91 91365 14351'}/><ReviewButton/></div>
 }
