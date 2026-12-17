@@ -149,7 +149,8 @@ function ThemeCallToAction({ content = {} }) {
 }
 
 function Footer({ company = {}, content = {}, theme = {} }) {
-  const phone1=company.phone1||'+91 89767 50100', phone2=company.phone2||'+91 91365 14351', email=company.email||'vswindiaprojects@gmail.com', website=company.website||'https://vswsolutions.com'
+  const formatPhone=(value,fallback)=>{const raw=String(value||fallback).replace(/\D/g,'');const local=raw.length===12&&raw.startsWith('91')?raw.slice(2):raw;return local.length===10?`+91 ${local.slice(0,5)} ${local.slice(5)}`:String(value||fallback)}
+  const phone1=formatPhone(company.phone1,'+91 89767 50100'), phone2=formatPhone(company.phone2,'+91 91365 14351'), email=company.email||'vswindiaprojects@gmail.com', website=company.website||'https://vswsolutions.com'
   const branding = theme.branding || {}
   const footer = theme.footer || {}
   const footerLinks = theme.menus?.footer?.filter((item) => item.visible) || navItems.slice(0,4).map(([label,id]) => ({ label, url: `#${id}` }))
